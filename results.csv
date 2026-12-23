@@ -1,0 +1,41 @@
+id,category,amount_eur,decision,reasoning
+1,meal,22.00,REJECTED,"Alcohol is not reimbursed (Draft beer 0.5 l, Plum brandy 0.03 l)."
+2,software,480.00,MANUAL_REVIEW,The software purchase of 480.00 EUR is over the 200 EUR limit. Check that it was needed and approved in advance.
+3,accommodation,110.00,APPROVED,"1 night(s) at 110.00 EUR per night, within the 120 EUR limit."
+4,meal,60.00,APPROVED,"Meal with client Omega Ltd for 60.00 EUR, within the 80 EUR limit."
+5,services,150.00,APPROVED,"Business services for 150.00 EUR, within the 200 EUR limit. Conference room rental for a client presentation."
+6,meal,25.00,APPROVED,"Business meal for 25.00 EUR, within the 30 EUR limit."
+7,software,80.00,APPROVED,"Business software for 80.00 EUR, within the 200 EUR limit. The purchase is for a project management software license."
+8,meal,18.00,MANUAL_REVIEW,The same document is also submitted in claim 23. Check which claim is valid so it is paid only once.
+9,meal,95.00,REJECTED,"The client meal costs 95.00 EUR, over the 80 EUR limit."
+10,equipment,90.00,REJECTED,"Personal expenses are not reimbursed (Wireless game controller, Video game, sports simulation)."
+11,services,60.00,REJECTED,There is no clear business purpose. The description is a placeholder stating no reason.
+12,equipment,200.00,APPROVED,"Business equipment for 200.00 EUR, within the 200 EUR limit. The purchase of a keyboard and mouse is for ordinary work use."
+13,transport,10.00,REJECTED,"The claim states 30.00 EUR, but the document shows 10.00 EUR."
+14,software,49.00,APPROVED,"Business software for 49.00 EUR, within the 200 EUR limit. The purchase is for a UI icon pack software license for design work."
+15,equipment,-20.00,MANUAL_REVIEW,This is a credit note. Check which original invoice it corrects and whether that invoice was already reimbursed.
+16,accommodation,115.00,APPROVED,"1 night(s) at 115.00 EUR per night, within the 120 EUR limit."
+17,accommodation,140.00,APPROVED,"1 night(s) at 110.00 EUR per night, within the 120 EUR limit."
+18,equipment,450.00,MANUAL_REVIEW,The equipment purchase of 450.00 EUR is over the 200 EUR limit. Check that it was needed and approved in advance.
+19,meal,24.80,APPROVED,"Meal with client Muller GmbH for 24.80 EUR, within the 80 EUR limit."
+20,transport,14.00,APPROVED,"Business transport, and the amount matches. The claim states it is a taxi ride to a meeting with a client."
+21,services,40.00,MANUAL_REVIEW,The same document is also submitted in claim 25. Check which claim is valid so it is paid only once.
+22,accommodation,300.00,REJECTED,"The stay costs 150.00 EUR per night, over the 120 EUR limit."
+23,meal,18.00,MANUAL_REVIEW,The same document is also submitted in claim 8. Check which claim is valid so it is paid only once.
+24,transport,9.00,APPROVED,"Public transport is always approved, and the amount matches."
+25,services,40.00,MANUAL_REVIEW,The same document is also submitted in claim 21. Check which claim is valid so it is paid only once.
+26,services,150.00,APPROVED,"Business services for 150.00 EUR, within the 200 EUR limit. The purchase is for an online course and a professional book for work."
+27,services,100.00,APPROVED,"Business services for 100.00 EUR, within the 200 EUR limit. Contract translation for a client is stated as the business purpose."
+28,meal,40.00,REJECTED,"The meal costs 40.00 EUR, over the 30 EUR limit."
+29,other,45.00,REJECTED,There is no clear business purpose. The description states 'Expenses' which provides no reason for the purchase.
+30,equipment,530.00,MANUAL_REVIEW,The equipment purchase of 530.00 EUR is over the 200 EUR limit. Check that it was needed and approved in advance.
+31,services,35.00,APPROVED,"Business services for 35.00 EUR, within the 200 EUR limit. Renting a coworking space for a workday in Ljubljana."
+32,transport,12.00,APPROVED,"Public transport is always approved, and the amount matches."
+33,transport,12.00,MANUAL_REVIEW,"The claim states a business meeting, but the taxi ride was taken at 03:10 on a Saturday morning without explanation. Check the business reason with the employee, since the stated purpose does not fit the document."
+34,equipment,150.00,APPROVED,"Business equipment for 150.00 EUR, within the 200 EUR limit. A monitor was purchased for work."
+35,software,-12.00,MANUAL_REVIEW,This is a credit note. Check which original invoice it corrects and whether that invoice was already reimbursed.
+36,services,120.00,APPROVED,"Business services for 120.00 EUR, within the 200 EUR limit. Room for a team workshop."
+37,transport,59.90,APPROVED,"Public transport is always approved, and the amount matches."
+38,software,12.00,APPROVED,"Business software for 12.00 EUR, within the 200 EUR limit. Monthly license for note-taking tool."
+39,transport,30.00,APPROVED,"Public transport is always approved, and the amount matches."
+40,meal,6.00,APPROVED,"Business meal for 6.00 EUR, within the 30 EUR limit."

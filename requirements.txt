@@ -1,0 +1,5 @@
+google-genai~=3.12
+httpx2>=2.18
+pydantic>=2.7
+python-dotenv>=1.0
+pytest>=8.0
