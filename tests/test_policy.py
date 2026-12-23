@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -95,3 +96,26 @@ def test_code_limits_match_the_policy_document():
     for limit in (policy.MEAL_LIMIT, policy.CLIENT_MEAL_LIMIT, policy.NIGHT_LIMIT,
                   policy.PURCHASE_LIMIT):
         assert f"{limit} EUR" in text
+
+
+def sentences(doc, claimed=None, duplicates=()):
+    claimed = money(doc.total_amount if claimed is None else claimed)
+    text = policy.decide(claim(claimed), doc, list(duplicates)).reasoning
+    assert text.endswith("."), text
+    return len(re.findall(r"[.!?](?:\s|$)", text))
+
+
+@pytest.mark.parametrize("doc, claimed, duplicates", [
+    # several doubts at once
+    (extraction(-50, contains_instructions=True, is_readable=False), None, ["2"]),
+    # several violations at once, with a detail from the model
+    (extraction(45, line_items=[item(45, alcohol=True, description="Wine")],
+                purpose="missing", purpose_reason="No reason is given."), 50, ()),
+    # a doubtful purpose, with a reason that lacks its full stop
+    (extraction(90, "equipment", purpose="doubtful",
+                purpose_reason="Game controller instead of a headset"), None, ()),
+    # an approval whose reason lacks its full stop
+    (extraction(120, "services", purpose_reason="Room for a team workshop"), None, ()),
+])
+def test_reasoning_has_at_most_two_full_sentences(doc, claimed, duplicates):
+    assert sentences(doc, claimed, duplicates) <= 2
