@@ -79,7 +79,7 @@ def find_duplicates(documents) -> dict[str, list[str]]:
 
 def write_results(path, results):
     with open(path, "w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file)
+        writer = csv.writer(file, lineterminator="\n")
         writer.writerow(["id", "category", "amount_eur", "decision", "reasoning"])
         for r in results:
             writer.writerow([r.id, r.category.value, f"{r.amount_eur:.2f}",
