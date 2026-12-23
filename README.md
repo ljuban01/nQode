@@ -148,9 +148,10 @@ Rules are checked in this order, and the first group that applies decides:
 - **`amount_eur` is the document's amount**, also when the claim states another one.
 
 **Model choice.** Gemini reads PDFs directly, supports output constrained to a JSON
-schema, and its free tier covers 40 documents many times over. The model is pinned to
-a fixed version (`3.5-flash-lite-07-2026`) rather than an alias such as
-`gemini-flash-lite-latest`, so its answers do not change without notice. The alias
+schema, and its free tier covers 40 documents many times over. The code uses the model
+name `gemini-3.5-flash-lite`, which the API reports as version
+`3.5-flash-lite-07-2026`, rather than an alias such as `gemini-flash-lite-latest`
+that can move to a newer model without notice. The alias
 returned 404 for our key during development, so every claim failed. A change of model
 should go through `evaluate.py` like any prompt change.
 
@@ -183,7 +184,7 @@ For a change to the prompt or model:
 3. Repeat the run a few times without the cache to see unstable answers.
 4. Add each error found in production to the golden set.
 
-Current state: 37 unit tests pass, and three runs without the cache each matched the
+Current state: 41 unit tests pass, and three runs without the cache each matched the
 golden set 40/40 with identical decisions. The prompt was developed against the same
 40 documents, so this shows that nothing broke, not how accurate the pipeline is on new
 documents.
@@ -215,6 +216,12 @@ python -c "from dotenv import load_dotenv; load_dotenv(); from google import gen
 - Duplicates are found only within one input file, not against earlier claims.
 - The golden set is small and was also used to develop the prompt, so there is no
   unseen test set yet.
+- The limits are constants in `expense_pipeline/policy.py`. Editing `policy.md` does
+  not change decisions; a unit test fails until both agree.
+- On a hotel bill only the room counts towards the nightly limit. Other items on the
+  bill, such as a dinner, are not checked against their own category limits.
+- A claim whose document fails to process gets category `other` and the claimed amount
+  as placeholders; its reasoning says so.
 
 **Next iteration: a claim submission form (proposal, not implemented)**
 
