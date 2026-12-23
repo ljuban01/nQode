@@ -24,7 +24,7 @@ def main():
     parser.add_argument("--cache", default=".cache")
     parser.add_argument("--limit", type=int, help="process only the first N claims")
     parser.add_argument("--model", default=os.getenv("GEMINI_MODEL",
-                                                     "gemini-flash-lite-latest"))
+                                                     "gemini-3.5-flash-lite"))
     parser.add_argument("--rpm", type=int, default=int(os.getenv("GEMINI_RPM", "14")))
     args = parser.parse_args()
     logging.basicConfig(level=logging.WARNING,
