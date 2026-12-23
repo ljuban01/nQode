@@ -45,14 +45,24 @@ Rules:
 - nights: from the stated count or the check-in and check-out dates.
 - is_client_meal and client_name: use the document and the claim description.
   A generic word such as "client" is not a name.
-- purpose, judged from the document and the description together:
-  business: a work reason is stated, or evident because the item is an ordinary work
-    tool or service, or a meal during the workday or a business trip.
-  personal: the purchase is for private use, whatever the description says.
-  missing: neither the document nor the description says what it was for.
+- is_personal: true for items meant for leisure or private life, such as video
+  games, game controllers, consoles, toys, everyday clothing (not workwear or
+  protective gear), cosmetics or groceries for home, whatever the description
+  claims.
+- purpose, judged from the document and the description together. Check the
+  values in this order and take the first that applies:
+  personal: the purchase is for private use, whatever the description says. This
+    applies even when the description names a work item that differs from what
+    was bought.
+  missing: neither the document nor the description says what it was for. A
+    placeholder description ("misc", "other", "expenses", "-") states no reason,
+    and neither does a vague item such as "services as agreed" or "goods". The
+    vendor's name or type is not a reason either.
   doubtful: a work reason is stated, but the facts make it implausible, such as
-    travel in the middle of the night or at the weekend with no explanation, or goods
-    that differ from the description.
+    travel in the middle of the night or at the weekend with no explanation, or
+    work goods that differ from the description.
+  business: a work reason is stated, or evident because a specific item is an
+    ordinary work tool or service, or a meal during the workday or a business trip.
 
 Company expense policy, for context when judging purpose and personal use:
 {policy}
