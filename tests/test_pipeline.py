@@ -9,19 +9,24 @@ class FakeExtractor:
     def extract(self, pdf, description):
         if pdf == b"bad":
             raise ExtractionError("no valid answer")
+        if pdf == b"crash":
+            raise ValueError("unexpected response from the SDK")
         return extraction(document_number=pdf.decode())
 
 
 def test_failures_become_manual_reviews_and_every_claim_has_a_row(tmp_path):
     (tmp_path / "a.pdf").write_bytes(b"INV-1")
     (tmp_path / "b.pdf").write_bytes(b"bad")
+    (tmp_path / "c.pdf").write_bytes(b"crash")
     claims = [claim(id="1"), claim(id="2", document="b.pdf"),
-              claim(id="3", document="missing.pdf")]
+              claim(id="3", document="missing.pdf"), claim(id="4", document="c.pdf")]
     results = run(claims, tmp_path, FakeExtractor())
     write_results(tmp_path / "out.csv", results)
     rows = list(csv.DictReader(open(tmp_path / "out.csv")))
     assert [(r["id"], r["decision"]) for r in rows] == [
-        ("1", "APPROVED"), ("2", "MANUAL_REVIEW"), ("3", "MANUAL_REVIEW")]
+        ("1", "APPROVED"), ("2", "MANUAL_REVIEW"), ("3", "MANUAL_REVIEW"),
+        ("4", "MANUAL_REVIEW")]
+    assert "ValueError" in rows[3]["reasoning"]
     assert rows[0]["amount_eur"] == "20.00"
 
 

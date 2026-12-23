@@ -37,6 +37,9 @@ def run(claims, documents_dir, extractor, workers=8) -> list[Result]:
         except (OSError, ExtractionError) as error:
             log.error("Claim %s: %s", claim.id, error)
             return None, None, _failure(claim, error)
+        except Exception as error:  # an unforeseen SDK error must not stop the run
+            log.exception("Claim %s: unexpected error", claim.id)
+            return None, None, _failure(claim, error)
         log.info("Claim %s: read %s", claim.id, claim.document)
         return hashlib.sha256(pdf).hexdigest(), doc, None
 
@@ -88,9 +91,13 @@ def _normalize(text):
 
 
 def _failure(claim, error):
-    problem = ("The document file is missing or cannot be opened"
-               if isinstance(error, OSError)
-               else f"The document was not processed automatically: {error}")
+    if isinstance(error, OSError):
+        problem = "The document file is missing or cannot be opened"
+    elif isinstance(error, ExtractionError):
+        problem = f"The document was not processed automatically: {error}"
+    else:
+        problem = ("The document was not processed automatically because of an "
+                   f"unexpected error ({type(error).__name__})")
     return Result(claim.id, Category.OTHER, claim.amount_eur, Decision.MANUAL_REVIEW,
                   f"{problem}. Check the document by hand; the amount shown is the "
                   f"claimed one.")
